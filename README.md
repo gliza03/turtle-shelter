@@ -1,76 +1,52 @@
-The Turtle Shelter Project
-Web application for managing volunteer events, tracking vest production, and coordinating distribution efforts.
-Technical Overview
-A full-stack application with PostgreSQL database supporting vest production tracking and event management.
-Core Components
-Database Schema
+# The Turtle Shelter Project
 
-13 normalized tables including:
+A web app for a nonprofit that makes and distributes warm vests to people experiencing homelessness. It lets the team manage volunteers, events, donations, and vest distribution in one place, instead of spreadsheets.
 
-volunteers
-events
-production_table
-distribution_location
-vest_inventory
-Complete ERD available in documentation
+Built as a BYU Information Systems project (Apr 2025) and deployed on AWS.
 
+## What it does
 
+- **Public site:** about and impact pages, volunteer sign-up, event requests, and a donation form
+- **Accounts:** sign-up and login with bcrypt-hashed passwords and Express sessions
+- **Role-based admin pages:** regular admins and a super-admin can manage volunteers, events (upcoming and history), distributions, recipients, and other admins
+- **Data:** a 13-table PostgreSQL database covering volunteers, events, production, distribution locations, and vest inventory
+- **Reporting:** Tableau dashboards on top of the data to show the program's impact
 
-Backend Architecture
+## Tech stack
 
-Node.js/Express server
-RESTful API endpoints
-Bcript authentication
-Express Session
-PostgreSQL database interactions
+| Layer | Tools |
+|---|---|
+| Server | Node.js, Express, EJS templates |
+| Database | PostgreSQL with Knex.js |
+| Auth | bcrypt, express-session |
+| Hosting | AWS Elastic Beanstalk + RDS |
+| Analytics | Tableau |
 
-Frontend Implementation
+## Run it locally
 
-AI Generated CSS for styling
-Responsive design
-Interactive data visualization using Tableau
-
-System Requirements
-
-Node.js v18.0+
-PostgreSQL 14+
-npm v9.0+
-Modern web browser supporting ES6+
-
-Installation Steps
-# Clone repository
+```bash
 git clone https://github.com/gliza03/turtle-shelter.git
-
-# Install dependencies
-cd turtleshelterproject
+cd turtle-shelter
 npm install
+```
 
-# Update database credentials in .env
-const knex = require("knex")({
-    client: "pg",
-    connection: {
-        host: process.env.RDS_HOSTNAME || "REMOVED",
-        user: process.env.RDS_USERNAME || "turtles",
-        password: process.env.RDS_PASSWORD || "REMOVED",
-        database: process.env.RDS_DB_NAME || "ebdb",
-        port: process.env.RDS_PORT || "5432",
-        ssl: { rejectUnauthorized: false }
-    }
-});
+Set these environment variables (for example in a `.env` file you don't commit):
 
-# Start development server
-code pipeline handled that for us 
+```
+RDS_HOSTNAME=localhost
+RDS_PORT=5432
+RDS_USERNAME=your_user
+RDS_PASSWORD=your_password
+RDS_DB_NAME=turtleshelter
+SESSION_SECRET=any-long-random-string
+```
 
-API Documentation
-// Key endpoints
-GET /api/events           // Retrieve event list
-POST /api/volunteers      // Register new volunteer
-PUT /api/production/:id   // Update production data
-GET /api/inventory        // Check vest inventory
+Then start the server:
 
-Deployment
+```bash
+npm start
+```
 
-AWS hosted
-PostgreSQL RDS instance
-Automated CI/CD pipeline
-Regular database backups - created snapshots
+## Author
+
+Gabriel Liza · [gabriellizam.com](https://gabriellizam.com) · [LinkedIn](https://www.linkedin.com/in/gabriellizam)

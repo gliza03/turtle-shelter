@@ -9,10 +9,10 @@ const port = process.env.PORT || 5500;
 const knex = require("knex")({
     client: "pg",
     connection: {
-        host: process.env.RDS_HOSTNAME || "REMOVED",
-        user: process.env.RDS_USERNAME || "turtles",
-        password: process.env.RDS_PASSWORD || "REMOVED",
-        database: process.env.RDS_DB_NAME || "ebdb",
+        host: process.env.RDS_HOSTNAME,
+        user: process.env.RDS_USERNAME,
+        password: process.env.RDS_PASSWORD,
+        database: process.env.RDS_DB_NAME,
         port: process.env.RDS_PORT || "5432",
         ssl: { rejectUnauthorized: false }
     }
@@ -39,7 +39,7 @@ app.use(express.json());
 
 // Session Configuration
 app.use(session({
-    secret: 'REMOVED',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: { 
@@ -1210,7 +1210,7 @@ const sessionTimeoutChecker = setInterval(() => {
 
 // Add session middleware configuration
 app.use(session({
-    secret: 'REMOVED', // Change this to a secure secret
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: { 
