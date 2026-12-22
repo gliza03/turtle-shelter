@@ -2,7 +2,7 @@
 
 A web app for a nonprofit that makes and distributes warm vests to people experiencing homelessness. It lets the team manage volunteers, events, donations, and vest distribution in one place, instead of spreadsheets.
 
-Built as a BYU Information Systems project (Apr 2025) and deployed on AWS.
+Built as a BYU Information Systems project (Dec 2024) and deployed on AWS.
 
 ## What it does
 
